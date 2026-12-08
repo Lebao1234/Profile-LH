@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hồ sơ năng lực Light Human</title>
+<meta name="claude:search" content="Hồ sơ năng lực công ty Light Human dạng quyển sách lật trang 3D. Người xem lật từng trang để đọc giới thiệu, dịch vụ headhunting, quy trình, khách hàng, góc nhìn và liên hệ. Khổ A4, giao diện navy và vàng gold, giống brochure hoặc flipbook company profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+</head>
+<body>
+<main class="shift" id="shift" aria-label="Hồ sơ năng lực Light Human dạng sách"><div class="book" id="book"></div></main>
+<nav class="controls" aria-label="Điều hướng trang">
+  <button class="btn" id="prev" type="button" aria-label="Trang trước">← Trước</button>
+  <span class="status" id="status" aria-live="polite"></span>
+  <button class="btn" id="next" type="button" aria-label="Trang sau">Sau →</button>
+  <button class="btn ghost" id="toc" type="button" aria-expanded="false" aria-controls="menu">Mục lục</button>
+  <button class="btn ghost" id="exportPdf" type="button" aria-label="Xuất PDF">⬇ PDF</button>
+  <button class="btn ghost" id="exportPptx" type="button" aria-label="Xuất PPTX">⬇ PPTX</button>
+</nav>
+<div class="menu" id="menu" hidden role="group" aria-label="Mục lục"></div>
+<p class="sr">Dùng phím mũi tên trái, phải để lật trang. Home và End để về đầu hoặc cuối.</p>
+<script src="script.js"></script>
+</body>
+</html>

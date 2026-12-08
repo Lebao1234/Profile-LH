@@ -1,0 +1,570 @@
+const IMG = {
+  "logo": "public/images/logo.png",
+  "leader1": "public/images/leader1.webp",
+  "leader2": "public/images/leader2.webp",
+  "leader3": "public/images/leader3.webp",
+  "about": "public/images/about.png",
+  "preview": "public/images/preview.png",
+  "team": "public/images/team.jpg",
+  "hero": "public/images/hero.jpg",
+  "clients": "public/images/clients.png",
+  "coverFront": "public/images/anhbiamattrc.png",
+  "coverBack": "public/images/anhbiamatsau.jpg",
+  "ach1": "public/images/ach1.jpg",
+  "ach2": "public/images/ach2.jpg",
+  "ach3": "public/images/ach3.jpg",
+  "ach4": "public/images/ach4.jpg",
+  "process": "public/images/process.jpg",
+  "connguoi1": "public/images/connguoi1.jpg",
+  "connguoi2": "public/images/connguoi2.jpg",
+  "connguoi3": "public/images/connguoi3.jpg",
+  "thanhtuu1": "public/images/thanhtuu1.jpg",
+  "thanhtuu2": "public/images/thanhtuu2.jpg",
+  "vanhoa1": "public/images/vanhoa1.jpg",
+  "vanhoa2": "public/images/vanhoa2.jpg"
+};
+const MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#f3cf63" stroke-width="2"/><path d="M10 16l4 4 8-8" fill="none" stroke="#f3cf63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const svc = (n, t, d) => `<li><span class="num">${n}</span><div><h3>${t}</h3><p>${d}</p></div></li>`;
+const toc = [
+  ['Giới thiệu công ty', 1],
+  ['Năng lực và quy mô', 3],
+  ['Giá trị cốt lõi', 4],
+  ['Quy trình vận hành', 5],
+  ['Đội ngũ ban lãnh đạo', 7],
+  ['Con người Light Human', 8],
+  ['Khách hàng tiêu biểu', 9],
+  ['Thành tựu & Hành trình', 11],
+  ['Văn hóa & Đối tác', 12]
+];
+const OLD = [
+  `<div class="pg imgpg"><img src="${IMG.coverFront}" alt="Light Human - Hồ sơ năng lực" style="width:100%;height:100%;object-fit:cover;display:block"></div>`,
+  `<div class="pg imgpg"><img src="${IMG.coverBack}" alt="Light Human - Cảm ơn" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
+];
+const I = (w, h) => `<svg viewBox="0 0 ${w} ${h}" fill="none" stroke="#f3cf63" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>`;
+const ICON = { link: I('<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'), map: I('<circle cx="12" cy="12" r="10"/>'), mail: I('<path d="M4 4h16v12H4z"/><path d="M4 4l8 8 8-8"/>'), phone: I('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>') };
+const NV = '<svg viewBox="0 0 24 24" fill="#04153b" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>';
+const SH = '<svg viewBox="0 0 24 24" fill="none" stroke="#04153b" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>';
+const fig = (k, cap, alt) => `<figure class="ph"><img src="${IMG[k]}" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
+const INTRO_L = `<div class="pg imgpg" style="background:#faf6ed"><img src="${IMG.preview}" alt="Giới thiệu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;display:block"></div>`;
+const INTRO_R = `<div class="pg imgpg" style="background:#faf6ed"><img src="${IMG.preview}" alt="Giới thiệu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;margin-left:-100%;display:block"></div>`;
+const CL_L = `<div class="pg imgpg" style="background:#fcfbf7"><img src="${IMG.clients}" alt="Khách hàng tiêu biểu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;display:block"></div>`;
+const CL_R = `<div class="pg imgpg" style="background:#fcfbf7"><img src="${IMG.clients}" alt="Khách hàng tiêu biểu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;margin-left:-100%;display:block"></div>`;
+const PH1 = `<div class="pg people-page"><p class="eyebrow">Con người Light Human</p><h2 class="people-title">Đội ngũ gắn kết</h2><div class="people-hero">${fig('connguoi2', 'Đội ngũ Light Human tại văn phòng.', 'Đội ngũ Light Human tại văn phòng')}</div><div class="ph two people-sub">${fig('connguoi1', 'Year-End Party 2025.', 'Year-End Party 2025')} ${fig('connguoi3', 'Đêm Gala gắn kết tập thể.', 'Gala Light Human')}</div></div>`;
+const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="#f3cf63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const eb = t => `<p class="eyebrow">${t}</p>`;
+
+/* ============ Page 3: Năng lực & Quy mô ============ */
+const CAP_SVC = [
+  ['01', 'Tuyển dụng cấp cao', 'Mạng lưới 5.000+ hồ sơ Manager đến C-level chuẩn văn hóa doanh nghiệp.', '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>'],
+  ['02', 'Tuyển dụng số lượng lớn', 'Đáp ứng 10 – 1.000+ nhân sự cho nhà máy, BPO và chuỗi bán lẻ.', '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],
+  ['03', 'Nhân sự tạm thời', 'Cung ứng linh hoạt cho dự án ngắn hạn, mùa cao điểm, tối ưu chi phí.', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+  ['04', 'Đào tạo tuyển dụng', 'Nâng cao năng lực phỏng vấn, tìm kiếm &amp; đánh giá cho HR nội bộ.', '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/><path d="M12 22V12"/>'],
+  ['05', 'Thương hiệu tuyển dụng', 'Tư vấn xây dựng hình ảnh nhà tuyển dụng thu hút nhân tài bền vững.', '<path d="M12 2l2.4 5.2 5.6.8-4 3.9.9 5.6L12 14.8 7.1 17.5l.9-5.6-4-3.9 5.6-.8z"/>'],
+  ['06', 'Hướng nghiệp 1:1', 'Định hướng phát triển sự nghiệp và kết nối cơ hội nghề nghiệp phù hợp.', '<circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><path d="M10 9h5v5"/>']
+];
+const KPI_ITEMS = [
+  ['6+', 'Năm kinh nghiệm'],
+  ['800+', 'Doanh nghiệp'],
+  ['1.200+', 'Dự án hoàn thành'],
+  ['98%', 'Khách hài lòng']
+];
+
+const P_CAP = `<div class="pg cream capability-page">
+  ${eb('Năng lực &amp; Quy mô')}
+  <h2 class="cap-title">Sáu giải pháp <em>tuyển đúng người</em></h2>
+  <div class="kpi-row" role="list" aria-label="Chỉ số hiệu suất">
+    ${KPI_ITEMS.map(([num, label]) => `<div class="kpi-col" role="listitem"><b>${num}</b><span>${label}</span></div>`).join('')}
+  </div>
+  <div class="cap-grid" role="list" aria-label="Giải pháp tuyển dụng">
+    ${CAP_SVC.map(([num, t, d, svg]) => `<article class="cap-item" role="listitem"><div class="cap-head"><span class="cap-num">${num}</span><span class="cap-ic">${ic(svg)}</span></div><h3>${t}</h3><p>${d}</p></article>`).join('')}
+  </div>
+</div>`;
+
+/* ============ Page 4: Giá trị cốt lõi ============ */
+const VAL = [
+  ['Tận tâm', 'Đồng hành tận tụy cùng doanh nghiệp và ứng viên.', 'Bảo hành 60 ngày (mass) &amp; 6 tháng (cấp cao)', '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'],
+  ['Chuyên nghiệp', 'Quy trình 6 bước chuẩn mực, am hiểu thị trường Việt.', 'Chuyên viên phụ trách riêng từng dự án', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'],
+  ['Đổi mới', 'Ứng dụng dữ liệu, video và công cụ nhân sự thông minh.', 'Công cụ tính lương, thuế &amp; báo giá tức thì', '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>'],
+  ['Bền vững', 'Kiến tạo hợp tác dài lâu, nhân sự gắn bó phát triển.', 'Đồng hành 90 ngày onboarding &amp; cố vấn sau đào tạo', '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>']
+];
+
+const P_WHY = `<div class="pg dark value-page">
+  ${eb('Tại sao chọn Light Human')}
+  <h2 class="val-title">Bốn giá trị <em>tạo khác biệt</em></h2>
+  <p class="val-lead">“Personnel Love &mdash; Tận tâm với từng doanh nghiệp và từng ứng viên.”</p>
+  <div class="val-list" role="list" aria-label="Giá trị cốt lõi">
+    ${VAL.map(([t, d, proof, svg]) => `<div class="val" role="listitem"><div class="ic">${ic(svg)}</div><div><h3>${t}</h3><p>${d}</p><span class="val-proof">${proof}</span></div></div>`).join('')}
+  </div>
+</div>`;
+const PROC_L = `<div class="pg imgpg dark" style="background:#011c4c;padding:2.8cqw 0 2.8cqw 2.8cqw"><img src="${IMG.process}" alt="Quy trình vận hành 6 bước Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;display:block"></div>`;
+const PROC_R = `<div class="pg imgpg dark" style="background:#011c4c;padding:2.8cqw 2.8cqw 2.8cqw 0"><img src="${IMG.process}" alt="Quy trình vận hành 6 bước Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;margin-left:-100%;display:block"></div>`;
+const LEAD = [
+  ['NM', 'NINH QUANG MINH', 'Nhà sáng lập &amp; Chủ tịch HĐQT', 'Thạc sĩ Quản trị Kinh doanh, nhiều năm kinh nghiệm chiến lược &amp; tuyển dụng. Nguyên GĐ Chiến lược Khả Kim, GĐ Phát triển Nam Hương, Giảng viên Doanh nhân ĐH Nguyễn Tất Thành.', 'leader3'],
+  ['HT', 'NGUYỄN NGỌC HƯƠNG TRÂM', 'Đồng sáng lập &amp; Tổng giám đốc', 'Thạc sĩ Quản trị Kinh doanh, chuyên gia quản trị nhân sự &amp; tuyển dụng. Đồng sáng lập Hunter Media, nguyên GĐ Nhân sự Khả Kim, Giảng viên Doanh nhân ĐH Nguyễn Tất Thành.', 'leader1'],
+  ['NT', 'NGUYỄN HỮU THANH', 'Thành viên HĐQT', 'Doanh nhân giàu kinh nghiệm truyền thông &amp; marketing. Đồng sáng lập Hunter Media, Nhà sáng lập Canawan (Singapore) &amp; Khả Kim, cố vấn chiến lược tại Light Human.', 'leader2']
+];
+const P_LEAD = `<div class="pg lead-page">${eb('Đội ngũ ban lãnh đạo')}<h2>Người <em>dẫn dắt</em></h2><div class="lead-list">${LEAD.map(([i, n, r, b, k]) => `<div class="lead"><div class="avatar" data-slot="${k}"><img src="${IMG[k]}" alt="${n}"></div><div><h3>${n}</h3><p class="role">${r}</p><p>${b}</p></div></div>`).join('')}</div></div>`;
+/* ============ Page 11: Thành tựu & Hành trình ============ */
+const ACH_KPI = [
+  ['6+', 'Năm hoạt động'],
+  ['800+', 'Doanh nghiệp'],
+  ['1.200+', 'Dự án nhân sự'],
+  ['36K+', 'Ứng viên kết nối']
+];
+
+const MILESTONES = [
+  ['2020', 'Thành lập tại TP.HCM, cấp GPHĐ số 23690/SLĐTBXH-GP.'],
+  ['2022', 'Mở rộng cross-border (Canawan Singapore) &amp; hợp tác ĐH lớn.'],
+  ['2024–2026', 'Gia hạn GPHĐ 33093/2024/67/SLĐTBXH-VLATLĐ, 800+ đối tác.']
+];
+
+const P_ACH1 = `<div class="pg dark ach-page">
+  ${eb('Thành tựu &amp; Hành trình')}
+  <h2 class="ach-title">Sáu năm <em>kiến tạo giá trị</em></h2>
+  <div class="kpi-row dark-kpi" role="list" aria-label="Chỉ số thành tựu">
+    ${ACH_KPI.map(([num, label]) => `<div class="kpi-col" role="listitem"><b>${num}</b><span>${label}</span></div>`).join('')}
+  </div>
+  <div class="ms-list" role="list" aria-label="Mốc phát triển">
+    ${MILESTONES.map(([year, desc]) => `<div class="ms" role="listitem"><span>${year}</span><p>${desc}</p></div>`).join('')}
+  </div>
+  <div class="ph two ach-photos" role="list" aria-label="Ảnh hoạt động">
+    <figure class="ph" role="listitem"><img src="${IMG.thanhtuu2}" alt="Giảng viên Doanh nhân ĐH Nguyễn Tất Thành"><figcaption>Giảng viên Doanh nhân ĐH NTTU</figcaption></figure>
+    <figure class="ph" role="listitem"><img src="${IMG.thanhtuu1}" alt="Đào tạo chuyên môn nội bộ"><figcaption>Đào tạo &amp; chia sẻ chuyên môn</figcaption></figure>
+  </div>
+</div>`;
+
+/* ============ Page 12: Văn hóa & Đối tác ============ */
+const P_ACH2 = `<div class="pg cream culture-page">
+  ${eb('Văn hóa &amp; Đối tác')}
+  <h2 class="culture-title">Gắn kết để <em>bứt phá</em></h2>
+  <div class="ph two ach-photos-top" role="list" aria-label="Ảnh văn hóa">
+    <figure class="ph" role="listitem"><img src="${IMG.vanhoa1}" alt="Team Building 2025"><figcaption>Team Building 2025 &mdash; Nhiệt huyết</figcaption></figure>
+    <figure class="ph" role="listitem"><img src="${IMG.vanhoa2}" alt="Tập thể Light Human"><figcaption>Tập thể Light Human &mdash; Vision</figcaption></figure>
+  </div>
+  <div class="culture-closing">
+    <span class="closing-rule" aria-hidden="true"></span>
+    <p class="closing-slogan">Viết tiếp câu chuyện <em>cùng Light Human</em></p>
+  </div>
+</div>`;
+const PAGES = [OLD[0], INTRO_L, INTRO_R, P_CAP, P_WHY, PROC_L, PROC_R, P_LEAD, PH1, CL_L, CL_R, P_ACH1, P_ACH2, OLD[1]];
+
+const book = document.getElementById('book'), shift = document.getElementById('shift'), stage = document.body;
+const prevB = document.getElementById('prev'), nextB = document.getElementById('next'), stat = document.getElementById('status');
+let single = false, n = 0, leaves = [], L = 0;
+let isAnimating = false;
+let animationId = null;
+let flipStartTime = 0;
+let flipDuration = 1000;
+let flipDirection = 1; // 1 = forward, -1 = backward
+let currentFlipLeaf = null;
+
+const folio = i => {
+  if (i === 0 || i === 1 || i === 2 || i === 9 || i === 10 || i === PAGES.length - 1) return '';
+  const od = /class="pg[^"]*\bdark\b/.test(PAGES[i]) ? ' od' : '', n = String(i).padStart(2, '0');
+  return i % 2 ? `<span class="folio fl${od}"><b>${n}</b><i></i>Light Human Profile</span>` : `<span class="folio fr${od}">PERSONNEL LOVE<i></i><b>${n}</b></span>`
+};
+
+function faceHTML(i, cls, edge) {
+  const html = PAGES[i];
+  const idx = html.lastIndexOf('</div>');
+  return `<div class="face ${cls}" data-page="${i}" data-edge="${edge}">${html.slice(0, idx)}</div>${folio(i)}</div>`
+}
+
+function build() {
+  single = matchMedia('(max-width:760px)').matches;
+  document.body.classList.toggle('single', single);
+  const total = PAGES.length;
+  L = single ? total : total / 2;
+  let page = single ? n : Math.min(n * 2, total - 1);
+  book.innerHTML = ''; leaves = [];
+  for (let i = 0; i < L; i++) {
+    const d = document.createElement('div'); d.className = 'leaf';
+    d.innerHTML = single ? faceHTML(i, 'front', 'r') : faceHTML(2 * i, 'front', 'r') + faceHTML(2 * i + 1, 'back', 'l');
+    book.appendChild(d); leaves.push(d);
+  }
+  n = single ? Math.min(page, L - 1) : Math.min(Math.ceil(page / 2), L);
+  apply(n, false);
+}
+
+// Easing functions for natural page flip - gentler, more realistic
+const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+const easeInCubic = t => t * t * t;
+
+function updateFlipProgress(leaf, progress, direction) {
+  const easedProgress = easeInOutCubic(progress);
+  const angle = direction > 0 ? -180 * easedProgress : -180 * (1 - easedProgress);
+  const foldState = direction > 0 ? easedProgress : (1 - easedProgress);
+
+  leaf.style.transform = `rotateY(${angle}deg)`;
+  leaf.style.transformOrigin = 'left center';
+
+  if (single) {
+    leaf.style.visibility = 'visible';
+    leaf.style.opacity = direction > 0
+      ? (easedProgress < 0.5 ? 1 : Math.max(0, 1 - (easedProgress - 0.5) * 2))
+      : Math.min(1, easedProgress * 2);
+  }
+
+  const faces = leaf.querySelectorAll('.face');
+  const midCurve = Math.sin(easedProgress * Math.PI);
+  faces.forEach(face => {
+    const isFront = face.classList.contains('front');
+    const shadowOpacity = isFront
+      ? Math.min(0.55, foldState * 0.85)
+      : Math.min(0.55, (1 - foldState) * 0.85);
+    const highlightOpacity = Math.max(0, 0.18 * midCurve);
+
+    face.style.setProperty('--shadow-opacity', shadowOpacity);
+    face.style.setProperty('--highlight-opacity', highlightOpacity);
+  });
+}
+
+function animateFlip(targetLeafIndex, direction, targetN, from, callback) {
+  if (isAnimating) return;
+  isAnimating = true;
+
+  const leaf = leaves[targetLeafIndex];
+  if (!leaf) { isAnimating = false; if (callback) callback(); return; }
+
+  currentFlipLeaf = leaf;
+
+  // Prepare non-animating leaves cleanly before animation starts
+  leaves.forEach((lf, i) => {
+    if (i === targetLeafIndex) return;
+    const flipped = direction > 0 ? i < targetN : i < targetN;
+    lf.classList.toggle('flipped', flipped);
+    lf.style.zIndex = flipped ? i + 1 : L - i;
+  });
+
+  // Ensure both source and target pages stay visible during the turn
+  const totalPages = PAGES.length;
+  const activePages = new Set([
+    ...(single ? [from] : [2 * from - 1, 2 * from]),
+    ...(single ? [targetN] : [2 * targetN - 1, 2 * targetN])
+  ]);
+  book.querySelectorAll('.face').forEach(f => {
+    const on = activePages.has(+f.dataset.page);
+    f.inert = !on;
+    f.setAttribute('aria-hidden', on ? 'false' : 'true');
+  });
+
+  // Disable CSS transitions while JS drives every frame, and place leaf on top
+  leaf.classList.add('flipping');
+  leaf.style.zIndex = 200;
+  updateFlipProgress(leaf, 0, direction);
+
+  const startTime = performance.now();
+  const duration = flipDuration;
+
+  function step(timestamp) {
+    const elapsed = timestamp - startTime;
+    const progress = Math.min(1, elapsed / duration);
+
+    updateFlipProgress(leaf, progress, direction);
+
+    if (progress < 1) {
+      animationId = requestAnimationFrame(step);
+    } else {
+      // Lock final resting state BEFORE removing .flipping so CSS transition never triggers
+      const flipped = direction > 0;
+      leaf.classList.toggle('flipped', flipped);
+      leaf.style.transform = '';
+      leaf.style.opacity = '';
+      leaf.style.visibility = '';
+      leaf.style.zIndex = flipped ? targetLeafIndex + 1 : L - targetLeafIndex;
+
+      leaf.querySelectorAll('.face').forEach(face => {
+        face.style.removeProperty('--shadow-opacity');
+        face.style.removeProperty('--highlight-opacity');
+      });
+
+      // Reset spine shadow
+      const bookEl = document.querySelector('.book');
+      if (bookEl) {
+        bookEl.style.removeProperty('--spine-shadow-opacity');
+      }
+
+      requestAnimationFrame(() => {
+        leaf.classList.remove('flipping');
+      });
+
+      isAnimating = false;
+      animationId = null;
+      currentFlipLeaf = null;
+      if (callback) callback();
+    }
+  }
+
+  animationId = requestAnimationFrame(step);
+}
+
+function apply(from, animate = true) {
+  if (isAnimating) return;
+
+  const targetN = n;
+
+  if (animate && from !== targetN) {
+    const direction = targetN > from ? 1 : -1;
+    const leafIndex = direction > 0 ? targetN - 1 : targetN;
+
+    animateFlip(leafIndex, direction, targetN, from, () => {
+      updateVisibility(targetN);
+      updateUI(targetN);
+    });
+  } else {
+    leaves.forEach((lf, i) => {
+      const flipped = i < targetN;
+      lf.classList.toggle('flipped', flipped);
+      lf.style.zIndex = flipped ? i + 1 : L - i;
+    });
+    updateVisibility(targetN);
+    updateUI(targetN);
+  }
+}
+
+function updateVisibility(currentN) {
+  const total = PAGES.length;
+  const vis = single ? [currentN] : [2 * currentN - 1, 2 * currentN].filter(p => p >= 0 && p < total);
+  book.querySelectorAll('.face').forEach(f => {
+    const on = vis.includes(+f.dataset.page);
+    f.inert = !on;
+    f.setAttribute('aria-hidden', on ? 'false' : 'true')
+  });
+}
+
+function updateUI(currentN) {
+  const total = PAGES.length;
+  const vis = single ? [currentN] : [2 * currentN - 1, 2 * currentN].filter(p => p >= 0 && p < total);
+  shift.className = 'shift' + (single ? '' : (currentN === 0 ? '' : (currentN === L ? ' end' : ' mid')));
+  const inner = vis.filter(q => q > 0 && q < total - 1);
+  let lab = inner.length ? `Trang ${inner.length > 1 ? inner[0] + '–' + inner[1] : inner[0]} / ${total - 2}` : '';
+  if (vis.includes(0)) lab = 'Bìa';
+  if (vis.includes(total - 1)) lab = (inner.length ? lab + ' · ' : '') + 'Bìa sau';
+  stat.textContent = lab;
+  prevB.disabled = currentN === 0;
+  nextB.disabled = single ? currentN >= L - 1 : currentN >= L;
+}
+
+function go(t) {
+  if (isAnimating) return;
+  t = Math.max(0, Math.min(single ? L - 1 : L, t));
+  if (t === n) return;
+  const f = n;
+  n = t;
+  shift.className = 'shift' + (single ? '' : (n === 0 ? '' : (n === L ? ' end' : ' mid')));
+  apply(f, true)
+}
+
+const pageToN = p => single ? p : Math.ceil(p / 2);
+prevB.onclick = () => go(n - 1);
+nextB.onclick = () => go(n + 1);
+
+const tocB = document.getElementById('toc'), menu = document.getElementById('menu');
+menu.innerHTML = toc.map(([t, p]) => `<button type="button" data-go="${p}">${t}<i>${String(p).padStart(2, '0')}</i></button>`).join('');
+const setMenu = o => { menu.hidden = !o; tocB.setAttribute('aria-expanded', o) };
+tocB.onclick = () => setMenu(menu.hidden);
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (b) { setMenu(false); go(pageToN(+b.dataset.go)); return }
+  if (!e.target.closest('#menu,#toc')) setMenu(false);
+  if (single || e.target.closest('a,button') || isAnimating) return;
+  const f = e.target.closest('.face');
+  if (!f) return;
+  +f.dataset.page % 2 === 0 ? go(n + 1) : go(n - 1);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'Escape' && !menu.hidden) { setMenu(false); tocB.focus(); return }
+  if (isAnimating) return;
+  if (e.key === 'ArrowRight') go(n + 1);
+  else if (e.key === 'ArrowLeft') go(n - 1);
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(single ? L - 1 : L);
+});
+
+let sx = null;
+book.addEventListener('pointerdown', e => { sx = e.clientX });
+book.addEventListener('pointerup', e => {
+  if (sx === null || isAnimating) return;
+  const dx = e.clientX - sx;
+  sx = null;
+  if (Math.abs(dx) > 50) go(n + (dx < 0 ? 1 : -1))
+});
+
+let rt;
+matchMedia('(max-width:760px)').addEventListener('change', () => {
+  clearTimeout(rt);
+  rt = setTimeout(build, 50)
+});
+
+build();
+
+/* ============ Shared Offscreen A4 Renderer for PDF & PPTX ============ */
+async function renderPageToCanvas(pageIdx, scale = 2) {
+  await document.fonts.ready;
+
+  const pageW = 794;
+  const pageH = 1123; // Exact A4 Portrait ratio (1 : 1.4143)
+  const edge = pageIdx % 2 === 0 ? 'r' : 'l';
+
+  const host = document.createElement('div');
+  host.style.cssText = `position:fixed;left:-99999px;top:0;width:${pageW}px;height:${pageH}px;overflow:hidden;z-index:-1;pointer-events:none;`;
+  const faceWrap = document.createElement('div');
+  faceWrap.innerHTML = faceHTML(pageIdx, 'front', edge);
+  const faceEl = faceWrap.firstElementChild;
+  faceEl.style.cssText = `position:relative;width:${pageW}px;height:${pageH}px;transform:none;inset:auto;container-type:size;overflow:hidden;`;
+  host.appendChild(faceEl);
+  document.body.appendChild(host);
+
+  try {
+    // Wait for all images in this page to finish loading
+    const imgs = Array.from(faceEl.querySelectorAll('img'));
+    await Promise.all(imgs.map(img => {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise(res => {
+        img.onload = res;
+        img.onerror = res;
+      });
+    }));
+
+    // Convert object-fit + object-position into exact pixel box so html2canvas renders 100% identically
+    imgs.forEach(img => {
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!nw || !nh) return;
+      const cs = getComputedStyle(img);
+      const fit = cs.objectFit;
+      if (fit !== 'cover' && fit !== 'contain') return;
+
+      const parent = img.parentElement;
+      const pw = parent.clientWidth, ph = parent.clientHeight;
+      const isRightHalf = parseFloat(cs.marginLeft) < -10;
+      const isDoubleWidth = parseFloat(img.style.width) >= 199 || cs.width === `${pw * 2}px`;
+
+      const boxW = isDoubleWidth ? pw * 2 : pw;
+      const boxH = ph;
+      const s = fit === 'cover' ? Math.max(boxW / nw, boxH / nh) : Math.min(boxW / nw, boxH / nh);
+      const rw = nw * s;
+      const rh = nh * s;
+
+      const posParts = (cs.objectPosition || '50% 50%').split(/\s+/);
+      const parsePos = (v, fallback) => {
+        if (!v) return fallback;
+        if (v === 'left' || v === 'top') return 0;
+        if (v === 'center') return 0.5;
+        if (v === 'right' || v === 'bottom') return 1;
+        if (v.endsWith('%')) return parseFloat(v) / 100;
+        return fallback;
+      };
+      const px = parsePos(posParts[0], 0.5);
+      const py = parsePos(posParts[1], 0.5);
+
+      const left = (boxW - rw) * px - (isRightHalf ? pw : 0);
+      const top = (boxH - rh) * py;
+
+      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+      parent.style.overflow = 'hidden';
+      img.style.position = 'absolute';
+      img.style.maxWidth = 'none';
+      img.style.width = `${rw}px`;
+      img.style.height = `${rh}px`;
+      img.style.left = `${left}px`;
+      img.style.top = `${top}px`;
+      img.style.marginLeft = '0';
+      img.style.objectFit = 'fill';
+    });
+
+    await new Promise(r => requestAnimationFrame(r));
+
+    return await html2canvas(faceEl, {
+      scale,
+      useCORS: true,
+      logging: false,
+      backgroundColor: '#fbfaf7',
+      width: pageW,
+      height: pageH,
+      windowWidth: pageW,
+      windowHeight: pageH
+    });
+  } finally {
+    document.body.removeChild(host);
+  }
+}
+
+/* ============ PDF Export ============ */
+async function exportToPDF() {
+  const exportBtn = document.getElementById('exportPdf');
+  const originalText = exportBtn.textContent;
+  exportBtn.disabled = true;
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const a4W = 210, a4H = 297;
+    const totalPages = PAGES.length;
+
+    for (let pageIdx = 0; pageIdx < totalPages; pageIdx++) {
+      exportBtn.textContent = `PDF ${pageIdx + 1}/${totalPages}...`;
+      const canvas = await renderPageToCanvas(pageIdx, 2);
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
+      if (pageIdx > 0) pdf.addPage('a4', 'portrait');
+      pdf.addImage(imgData, 'JPEG', 0, 0, a4W, a4H);
+    }
+
+    pdf.save('Light-Human-Ho-so-nang-luc.pdf');
+  } catch (err) {
+    console.error('Export PDF failed:', err);
+    if (err && (err.name === 'SecurityError' || /tainted/i.test(err.message))) {
+      alert('Trình duyệt chặn xuất canvas khi mở trực tiếp file://. Hệ thống sẽ mở hộp thoại In để bạn chọn "Lưu dưới dạng PDF" (Save as PDF), hoặc hãy chạy qua localhost / website để tải trực tiếp.');
+      window.print();
+    } else {
+      alert('Không thể xuất PDF: ' + (err?.message || err));
+    }
+  } finally {
+    exportBtn.textContent = originalText;
+    exportBtn.disabled = false;
+  }
+}
+
+/* ============ PPTX Export ============ */
+async function exportToPPTX() {
+  const exportBtn = document.getElementById('exportPptx');
+  const originalText = exportBtn.textContent;
+  exportBtn.disabled = true;
+
+  try {
+    const PptxCtor = window.PptxGenJS || window.pptxgen;
+    if (!PptxCtor) throw new Error('Không tìm thấy thư viện PptxGenJS.');
+    const pptx = new PptxCtor();
+    const slideW = 8.27;
+    const slideH = 11.69; // A4 Portrait in inches
+    pptx.defineLayout({ name: 'A4_PORTRAIT', width: slideW, height: slideH });
+    pptx.layout = 'A4_PORTRAIT';
+
+    const totalPages = PAGES.length;
+    for (let pageIdx = 0; pageIdx < totalPages; pageIdx++) {
+      exportBtn.textContent = `PPTX ${pageIdx + 1}/${totalPages}...`;
+      const canvas = await renderPageToCanvas(pageIdx, 2);
+      const imgData = canvas.toDataURL('image/png');
+      const slide = pptx.addSlide();
+      slide.addImage({ data: imgData, x: 0, y: 0, w: slideW, h: slideH });
+    }
+
+    await pptx.writeFile({ fileName: 'Light-Human-Ho-so-nang-luc.pptx' });
+  } catch (err) {
+    console.error('Export PPTX failed:', err);
+    if (err && (err.name === 'SecurityError' || /tainted/i.test(err.message))) {
+      alert('Trình duyệt chặn xuất PPTX khi mở trực tiếp bằng file://. Vui lòng mở dự án qua localhost hoặc link web (https://) để tải PPTX.');
+    } else {
+      alert('Không thể xuất PPTX: ' + (err?.message || err));
+    }
+  } finally {
+    exportBtn.textContent = originalText;
+    exportBtn.disabled = false;
+  }
+}
+
+document.getElementById('exportPdf').addEventListener('click', exportToPDF);
+document.getElementById('exportPptx').addEventListener('click', exportToPPTX);
