@@ -430,6 +430,11 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
       });
     }));
 
+    // Fix html2canvas letter-spacing bug on folio text
+    faceEl.querySelectorAll('.folio').forEach(el => {
+      el.style.letterSpacing = '0.05em';
+    });
+
     // Convert object-fit + object-position into exact pixel box so html2canvas renders 100% identically
     imgs.forEach(img => {
       const nw = img.naturalWidth, nh = img.naturalHeight;
@@ -439,12 +444,16 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
       if (fit !== 'cover' && fit !== 'contain') return;
 
       const parent = img.parentElement;
-      const pw = parent.clientWidth, ph = parent.clientHeight;
-      const isRightHalf = parseFloat(cs.marginLeft) < -10;
-      const isDoubleWidth = parseFloat(img.style.width) >= 199 || cs.width === `${pw * 2}px`;
+      const isImgPg = parent.classList.contains('imgpg');
+      const iw = isImgPg ? parent.clientWidth : img.clientWidth;
+      const ih = isImgPg ? parent.clientHeight : img.clientHeight;
+      if (!iw || !ih) return;
 
-      const boxW = isDoubleWidth ? pw * 2 : pw;
-      const boxH = ph;
+      const isRightHalf = parseFloat(cs.marginLeft) < -10;
+      const isDoubleWidth = parseFloat(img.style.width) >= 199 || cs.width === `${iw * 2}px`;
+
+      const boxW = isDoubleWidth ? iw * 2 : iw;
+      const boxH = ih;
       const s = fit === 'cover' ? Math.max(boxW / nw, boxH / nh) : Math.min(boxW / nw, boxH / nh);
       const rw = nw * s;
       const rh = nh * s;
@@ -461,11 +470,14 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
       const px = parsePos(posParts[0], 0.5);
       const py = parsePos(posParts[1], 0.5);
 
-      const left = (boxW - rw) * px - (isRightHalf ? pw : 0);
+      const left = (boxW - rw) * px - (isRightHalf ? iw : 0);
       const top = (boxH - rh) * py;
 
-      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
-      parent.style.overflow = 'hidden';
+      const box = document.createElement('div');
+      box.style.cssText = `position:relative;width:${iw}px;height:${ih}px;overflow:hidden;border-radius:${cs.borderRadius};flex-shrink:0;`;
+      parent.insertBefore(box, img);
+      box.appendChild(img);
+
       img.style.position = 'absolute';
       img.style.maxWidth = 'none';
       img.style.width = `${rw}px`;
@@ -473,6 +485,7 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
       img.style.left = `${left}px`;
       img.style.top = `${top}px`;
       img.style.marginLeft = '0';
+      img.style.borderRadius = '0';
       img.style.objectFit = 'fill';
     });
 
