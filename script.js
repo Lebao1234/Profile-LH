@@ -167,7 +167,7 @@ let currentFlipLeaf = null;
 // rendered as "L IGHTH UMANP ROFILE" in the browser and in html2canvas.
 const spaced = t => `<span class="sp" role="text" aria-label="${t}">${[...t].map(c => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</span>`;
 const folio = i => {
-  if (i === 0 || i === 1 || i === 2 || i === 9 || i === 10 || i === PAGES.length - 1) return '';
+  if (i === 0 || i === 9 || i === 10 || i === PAGES.length - 1) return '';
   const od = /class="pg[^"]*\bdark\b/.test(PAGES[i]) ? ' od' : '', n = String(i).padStart(2, '0');
   return i % 2 ? `<span class="folio fl${od}"><b>${n}</b><i></i>${spaced('LIGHT HUMAN PROFILE')}</span>` : `<span class="folio fr${od}">${spaced('PERSONNEL LOVE')}<i></i><b>${n}</b></span>`
 };
