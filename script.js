@@ -45,12 +45,12 @@ const ICON = { link: I('<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r=
 const NV = '<svg viewBox="0 0 24 24" fill="#04153b" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>';
 const SH = '<svg viewBox="0 0 24 24" fill="none" stroke="#04153b" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>';
 const fig = (k, cap, alt) => `<figure class="ph"><img src="${IMG[k]}" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
-const INTRO_L = `<div class="pg imgpg" style="background:#faf6ed"><img src="${IMG.preview}" alt="Giới thiệu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;display:block"></div>`;
-const INTRO_R = `<div class="pg imgpg" style="background:#faf6ed"><img src="${IMG.preview}" alt="Giới thiệu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;margin-left:-100%;display:block"></div>`;
+const INTRO_L = `<div class="pg imgpg" style="background:#faf6ed"><img src="${IMG.preview}" alt="Giới thiệu Light Human" style="width:200%;max-width:none;height:100%;object-fit:fill;display:block"></div>`;
+const INTRO_R = `<div class="pg imgpg" style="background:#faf6ed"><img src="${IMG.preview}" alt="Giới thiệu Light Human" style="width:200%;max-width:none;height:100%;object-fit:fill;margin-left:-100%;display:block"></div>`;
 const CL_L = `<div class="pg imgpg" style="background:#fcfbf7"><img src="${IMG.clients}" alt="Khách hàng tiêu biểu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;display:block"></div>`;
 const CL_R = `<div class="pg imgpg" style="background:#fcfbf7"><img src="${IMG.clients}" alt="Khách hàng tiêu biểu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;margin-left:-100%;display:block"></div>`;
 const PH1 = `<div class="pg people-page"><p class="eyebrow">Con người Light Human</p><h2 class="people-title">Đội ngũ gắn kết</h2><div class="people-hero">${fig('connguoi2', 'Đội ngũ Light Human tại văn phòng.', 'Đội ngũ Light Human tại văn phòng')}</div><div class="ph two people-sub">${fig('connguoi1', 'Year-End Party 2025.', 'Year-End Party 2025')} ${fig('connguoi3', 'Đêm Gala gắn kết tập thể.', 'Gala Light Human')}</div></div>`;
-const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="#f3cf63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f3cf63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const eb = t => `<p class="eyebrow">${t}</p>`;
 
 /* ============ Page 3: Năng lực & Quy mô ============ */
@@ -91,9 +91,9 @@ const VAL = [
 const P_WHY = `<div class="pg dark value-page">
   ${eb('Tại sao chọn Light Human')}
   <h2 class="val-title">Bốn giá trị <em>tạo khác biệt</em></h2>
-  <p class="val-lead">“Personnel Love &mdash; Tận tâm với từng doanh nghiệp và từng ứng viên.”</p>
+  <p class="val-lead">"Personnel Love &mdash; Tận tâm với từng doanh nghiệp và từng ứng viên."</p>
   <div class="val-list" role="list" aria-label="Giá trị cốt lõi">
-    ${VAL.map(([t, d, proof, svg]) => `<div class="val" role="listitem"><div class="ic">${ic(svg)}</div><div><h3>${t}</h3><p>${d}</p><span class="val-proof">${proof}</span></div></div>`).join('')}
+    ${VAL.map(([t, d, proof, svg]) => `<div class="val" role="listitem"><div class="val-inner"><div class="val-ic">${ic(svg)}</div><div><h3>${t}</h3><p>${d}<span class="val-proof">${proof}</span></p></div></div></div>`).join('')}
   </div>
 </div>`;
 const PROC_L = `<div class="pg imgpg dark" style="background:#011c4c;padding:2.8cqw 0 2.8cqw 2.8cqw"><img src="${IMG.process}" alt="Quy trình vận hành 6 bước Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;display:block"></div>`;
@@ -134,16 +134,21 @@ const P_ACH1 = `<div class="pg dark ach-page">
 </div>`;
 
 /* ============ Page 12: Văn hóa & Đối tác ============ */
+const CULTURE_KPI = [['Tận tâm'], ['Chuyên nghiệp'], ['Đổi mới'], ['Bền vững']];
 const P_ACH2 = `<div class="pg cream culture-page">
   ${eb('Văn hóa &amp; Đối tác')}
   <h2 class="culture-title">Gắn kết để <em>bứt phá</em></h2>
-  <div class="ph two ach-photos-top" role="list" aria-label="Ảnh văn hóa">
+  <div class="kpi-row culture-kpi" role="list" aria-label="Giá trị cốt lõi">
+    ${CULTURE_KPI.map(([num, label]) => `<div class="kpi-col" role="listitem"><b>${num}</b><span>${label}</span></div>`).join('')}
+  </div>
+  <p class="culture-lead">Tại Light Human, mỗi thành viên được lắng nghe, được trao quyền và cùng nhau lớn lên. Một tập thể gắn kết là nền tảng để chúng tôi đồng hành bền vững cùng doanh nghiệp và ứng viên.</p>
+  <div class="ph two ach-photos" role="list" aria-label="Ảnh văn hóa">
     <figure class="ph" role="listitem"><img src="${IMG.vanhoa1}" alt="Team Building 2025"><figcaption>Team Building 2025 &mdash; Nhiệt huyết</figcaption></figure>
     <figure class="ph" role="listitem"><img src="${IMG.vanhoa2}" alt="Tập thể Light Human"><figcaption>Tập thể Light Human &mdash; Vision</figcaption></figure>
   </div>
   <div class="culture-closing">
     <span class="closing-rule" aria-hidden="true"></span>
-    <p class="closing-slogan">Viết tiếp câu chuyện <em>cùng Light Human</em></p>
+    <p class="closing-slogan">Thắp sáng con người, <em>kiến tạo thành công</em></p>
   </div>
 </div>`;
 const PAGES = [OLD[0], INTRO_L, INTRO_R, P_CAP, P_WHY, PROC_L, PROC_R, P_LEAD, PH1, CL_L, CL_R, P_ACH1, P_ACH2, OLD[1]];
@@ -154,14 +159,14 @@ let single = false, n = 0, leaves = [], L = 0;
 let isAnimating = false;
 let animationId = null;
 let flipStartTime = 0;
-let flipDuration = 1000;
+let flipDuration = 1150;
 let flipDirection = 1; // 1 = forward, -1 = backward
 let currentFlipLeaf = null;
 
 const folio = i => {
-  if (i === 0 || i === 1 || i === 2 || i === 9 || i === 10 || i === PAGES.length - 1) return '';
+  if (i === 0 || i === PAGES.length - 1) return '';
   const od = /class="pg[^"]*\bdark\b/.test(PAGES[i]) ? ' od' : '', n = String(i).padStart(2, '0');
-  return i % 2 ? `<span class="folio fl${od}"><b>${n}</b><i></i>Light Human Profile</span>` : `<span class="folio fr${od}">PERSONNEL LOVE<i></i><b>${n}</b></span>`
+  return i % 2 ? `<span class="folio fl${od}"><b>${n}</b><i></i>LIGHT HUMAN PROFILE</span>` : `<span class="folio fr${od}">PERSONNEL LOVE<i></i><b>${n}</b></span>`
 };
 
 function faceHTML(i, cls, edge) {
@@ -186,13 +191,15 @@ function build() {
   apply(n, false);
 }
 
-// Easing functions for natural page flip - gentler, more realistic
-const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
-const easeInCubic = t => t * t * t;
+// Gentle, unhurried page flip easing (smooth start and slow graceful settle)
+const easeInOutBook = t => {
+  const sine = -(Math.cos(Math.PI * t) - 1) / 2;
+  const out = 1 - Math.pow(1 - t, 2.2);
+  return 0.65 * sine + 0.35 * out;
+};
 
 function updateFlipProgress(leaf, progress, direction) {
-  const easedProgress = easeInOutCubic(progress);
+  const easedProgress = easeInOutBook(progress);
   const angle = direction > 0 ? -180 * easedProgress : -180 * (1 - easedProgress);
   const foldState = direction > 0 ? easedProgress : (1 - easedProgress);
 
@@ -273,6 +280,7 @@ function animateFlip(targetLeafIndex, direction, targetN, from, callback) {
       leaf.style.opacity = '';
       leaf.style.visibility = '';
       leaf.style.zIndex = flipped ? targetLeafIndex + 1 : L - targetLeafIndex;
+      void leaf.offsetHeight;
 
       leaf.querySelectorAll('.face').forEach(face => {
         face.style.removeProperty('--shadow-opacity');
