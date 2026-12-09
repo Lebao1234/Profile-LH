@@ -101,7 +101,7 @@ const PROC_R = `<div class="pg imgpg dark" style="background:#011c4c;padding:2.8
 const LEAD = [
   ['NM', 'NINH QUANG MINH', 'Nhà sáng lập &amp; Chủ tịch HĐQT', 'Thạc sĩ Quản trị Kinh doanh, nhiều năm kinh nghiệm chiến lược &amp; tuyển dụng. Nguyên GĐ Chiến lược Khả Kim, GĐ Phát triển Nam Hương, Giảng viên Doanh nhân ĐH Nguyễn Tất Thành.', 'leader3'],
   ['HT', 'NGUYỄN NGỌC HƯƠNG TRÂM', 'Đồng sáng lập &amp; Tổng giám đốc', 'Thạc sĩ Quản trị Kinh doanh, chuyên gia quản trị nhân sự &amp; tuyển dụng. Đồng sáng lập Hunter Media, nguyên GĐ Nhân sự Khả Kim, Giảng viên Doanh nhân ĐH Nguyễn Tất Thành.', 'leader1'],
-  ['NT', 'NGUYỄN HỮU THANH', 'Đồng sáng lập &amp;<br>Giám đốc Điều hành SID Corp', 'Doanh nhân giàu kinh nghiệm truyền thông &amp; marketing. Đồng sáng lập Hunter Media, Nhà sáng lập Canawan (Singapore) &amp; Khả Kim, cố vấn chiến lược tại Light Human.', 'leader2']
+  ['NT', 'NGUYỄN HỮU THANH', 'Đồng sáng lập', 'Doanh nhân giàu kinh nghiệm truyền thông &amp; marketing. Đồng sáng lập Hunter Media, Nhà sáng lập Canawan (Singapore) &amp; Khả Kim, Giám đốc Điều hành SID Corp, cố vấn chiến lược tại Light Human.', 'leader2']
 ];
 const P_LEAD = `<div class="pg lead-page">${eb('Đội ngũ ban lãnh đạo')}<h2>Người <em>dẫn dắt</em></h2><div class="lead-list">${LEAD.map(([i, n, r, b, k]) => `<div class="lead"><div class="avatar" data-slot="${k}"><img src="${IMG[k]}" alt="${n}"></div><div><h3>${n}</h3><p class="role">${r}</p><p>${b}</p></div></div>`).join('')}</div></div>`;
 /* ============ Page 11: Thành tựu & Hành trình ============ */
