@@ -2248,3 +2248,30 @@ body {
 .folio.fl, .folio.fr { letter-spacing: 0; }
 .folio .sp { display: inline-flex; white-space: pre; }
 .folio .sp > span { display: inline-block; margin-right: .18em; }
+
+/* ===== A4 reference scale (794px wide page = 1.0) =====
+   Old clamp() caps froze text at ~14-17px while spacing kept growing with the page,
+   so printed/PDF pages (794px) looked sparse. Sizes below scale with the page (cqw),
+   keeping the old px values only as floors for narrow screens. */
+.kpi-row .kpi-col b { font-size: max(16px, 4.3cqw); }
+.kpi-row .kpi-col span { font-size: max(10px, 1.95cqw); }
+
+.capability-page .cap-num { font-size: max(11px, 2.3cqw); }
+.capability-page .cap-ic { width: max(20px, 5.4cqw); height: max(20px, 5.4cqw); }
+.capability-page .cap-item h3 { font-size: max(13px, 3.1cqw); margin-bottom: .9cqw; }
+.capability-page .cap-item p { font-size: max(11.5px, 2.4cqw); line-height: 1.5; }
+
+.value-page .val-lead { font-size: max(11px, 2.3cqw); }
+.value-page .val h3 { font-size: max(17px, 3.6cqw); }
+.value-page .val p { font-size: max(12px, 2.4cqw); }
+.value-page .val .val-proof { font-size: max(11px, 2.05cqw); }
+.value-page .val .val-ic { width: max(40px, 10cqw); height: max(40px, 10cqw); }
+.value-page .val-inner { grid-template-columns: max(40px, 10cqw) 1fr; gap: 3cqw; }
+
+.lead-page .lead p { font-size: max(10.5px, 2.05cqw); }
+
+.ach-page .ms span { font-size: max(12px, 2.7cqw); }
+.ach-page .ms p { font-size: max(11.5px, 2.5cqw); }
+.culture-page .culture-lead { font-size: max(11.5px, 2.45cqw); }
+.ach-page .ach-photos figcaption, .culture-page .ach-photos figcaption { font-size: max(10.5px, 2cqw); }
+.culture-page .closing-slogan { font-size: max(24px, 6.2cqw) !important; }
