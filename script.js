@@ -163,10 +163,13 @@ let flipDuration = 1150;
 let flipDirection = 1; // 1 = forward, -1 = backward
 let currentFlipLeaf = null;
 
+// Tracking is baked into per-character spans (no CSS letter-spacing): letter-spacing
+// rendered as "L IGHTH UMANP ROFILE" in the browser and in html2canvas.
+const spaced = t => `<span class="sp" role="text" aria-label="${t}">${[...t].map(c => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</span>`;
 const folio = i => {
-  if (i === 0 || i === PAGES.length - 1) return '';
+  if (i === 0 || i === 1 || i === 2 || i === 9 || i === 10 || i === PAGES.length - 1) return '';
   const od = /class="pg[^"]*\bdark\b/.test(PAGES[i]) ? ' od' : '', n = String(i).padStart(2, '0');
-  return i % 2 ? `<span class="folio fl${od}"><b>${n}</b><i></i>LIGHT HUMAN PROFILE</span>` : `<span class="folio fr${od}">PERSONNEL LOVE<i></i><b>${n}</b></span>`
+  return i % 2 ? `<span class="folio fl${od}"><b>${n}</b><i></i>${spaced('LIGHT HUMAN PROFILE')}</span>` : `<span class="folio fr${od}">${spaced('PERSONNEL LOVE')}<i></i><b>${n}</b></span>`
 };
 
 function faceHTML(i, cls, edge) {

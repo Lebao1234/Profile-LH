@@ -2243,3 +2243,8 @@ body {
 
 /* Folio: left side matches right side (uppercase, tracked) */
 .folio.fl { letter-spacing: .18em; font-size: max(9.5px, 2.3cqw); }
+
+/* Folio text: per-character spans instead of letter-spacing */
+.folio.fl, .folio.fr { letter-spacing: 0; }
+.folio .sp { display: inline-flex; white-space: pre; }
+.folio .sp > span { display: inline-block; margin-right: .18em; }
