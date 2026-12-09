@@ -139,7 +139,7 @@ const P_ACH2 = `<div class="pg cream culture-page">
   ${eb('Văn hóa &amp; Đối tác')}
   <h2 class="culture-title">Gắn kết để <em>bứt phá</em></h2>
   <div class="kpi-row culture-kpi" role="list" aria-label="Giá trị cốt lõi">
-    ${CULTURE_KPI.map(([num, label]) => `<div class="kpi-col" role="listitem"><b>${num}</b><span>${label}</span></div>`).join('')}
+    ${CULTURE_KPI.map(([num, label]) => `<div class="kpi-col" role="listitem"><b>${num}</b>${label ? `<span>${label}</span>` : ''}</div>`).join('')}
   </div>
   <p class="culture-lead">Tại Light Human, mỗi thành viên được lắng nghe, được trao quyền và cùng nhau lớn lên. Một tập thể gắn kết là nền tảng để chúng tôi đồng hành bền vững cùng doanh nghiệp và ứng viên.</p>
   <div class="ph two ach-photos" role="list" aria-label="Ảnh văn hóa">
@@ -453,13 +453,15 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
       });
     }));
 
-    // html2canvas mis-positions glyphs when letter-spacing / text-transform are used
-    // (folio text came out as "L IGHTH UMANP ROFILE"). Bake the transform + spacing
-    // into one inline-block span per character so no letter-spacing is needed.
-    faceEl.querySelectorAll('.folio').forEach(el => {
+    // html2canvas mis-draws text that has letter-spacing (garbled folio such as
+    // "L IGHTH UMANP ROFILE", dropped spaces such as "Tậntâm"). Bake spacing and
+    // text-transform into one inline-block span per character for every such element.
+    faceEl.querySelectorAll('*').forEach(el => {
+      if (el.closest('svg') || el.tagName === 'SCRIPT') return;
       const cs = getComputedStyle(el);
       const ls = parseFloat(cs.letterSpacing) || 0;
       const upper = cs.textTransform === 'uppercase';
+      if (!ls && !upper) return;
       el.style.letterSpacing = '0';
       el.style.textTransform = 'none';
       Array.from(el.childNodes).forEach(node => {
@@ -467,7 +469,7 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
         const wrap = document.createElement('span');
         wrap.style.cssText = 'display:inline-flex;white-space:pre;';
         const text = upper ? node.textContent.toUpperCase() : node.textContent;
-        for (const ch of text.trim()) {
+        for (const ch of text.replace(/\s+/g, ' ')) {
           const c = document.createElement('span');
           c.textContent = ch === ' ' ? '\u00a0' : ch;
           c.style.cssText = `display:inline-block;margin-right:${ls}px;`;
