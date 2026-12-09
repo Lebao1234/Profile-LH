@@ -2338,3 +2338,15 @@ body {
     .ach-page .ach-photos figcaption, .culture-page .ach-photos figcaption { font-size: clamp(10.5px, 1.9cqw, 13.5px); }
     .culture-page .closing-slogan { font-size: clamp(24px, 5.6cqw, 40px) !important; }
 }
+
+/* ===== Single typeface: Montserrat everywhere (Playfair Display retired) =====
+   Montserrat is ~12% wider than Playfair at the same size, so display sizes are trimmed. */
+:root { --font-serif: Montserrat, "Segoe UI", Roboto, Arial, sans-serif; }
+.pg h2 { letter-spacing: -.015em; font-weight: 700; font-size: max(22px, 6.7cqw); }
+.pg em, .pg h2 em { font-style: normal; }
+.culture-page .closing-slogan, .closing-slogan { font-size: max(22px, 5.2cqw) !important; letter-spacing: -.01em; }
+.people-page .people-title { font-size: max(30px, 7cqw); }
+@media (min-width: 761px) {
+    .value-page .val h3 { font-size: max(17px, 3.4cqw); }
+    .value-page .val-lead { font-size: max(11px, 2cqw); white-space: normal; }
+}
