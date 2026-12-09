@@ -2275,3 +2275,25 @@ body {
 .culture-page .culture-lead { font-size: max(11.5px, 2.45cqw); }
 .ach-page .ach-photos figcaption, .culture-page .ach-photos figcaption { font-size: max(10.5px, 2cqw); }
 .culture-page .closing-slogan { font-size: max(24px, 6.2cqw) !important; }
+
+/* ===== Pages 3 & 4 – A4 fit pass ===== */
+.capability-page, .value-page { padding-bottom: 13cqw; }
+
+/* Page 3: keep all three rows clear of the folio */
+.capability-page .cap-grid { grid-template-rows: repeat(3, minmax(0, 1fr)); align-content: stretch; }
+.capability-page .cap-item { padding-top: calc(var(--divider-padding) + .8cqw); }
+.capability-page .cap-item h3 { font-size: max(13px, 2.85cqw); margin-bottom: .7cqw; }
+.capability-page .cap-item p { font-size: max(11.5px, 2.2cqw); line-height: 1.45; }
+
+/* Page 4: larger type, cards centred in the free height instead of stretched apart */
+.value-page .val-list { grid-template-rows: auto auto; align-content: space-evenly; flex: 1; margin-top: 0; }
+.value-page .val { height: auto; flex: none; }
+.value-page .val h3 { font-size: max(18px, 4.1cqw); margin-bottom: 1cqw; }
+.value-page .val p { font-size: max(12.5px, 2.7cqw); line-height: 1.5; }
+.value-page .val .val-proof { font-size: max(11.5px, 2.3cqw); padding-top: 1.6cqw; }
+.value-page .val .val-ic { width: max(44px, 11.5cqw); height: max(44px, 11.5cqw); }
+.value-page .val-inner { grid-template-columns: max(44px, 11.5cqw) 1fr; gap: 3.2cqw; }
+.value-page .val-lead { font-size: max(11.5px, 2.5cqw); margin-bottom: 3cqw !important; }
+@media (max-width: 760px) {
+    .value-page .val-list { grid-template-rows: none; }
+}
