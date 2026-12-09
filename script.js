@@ -373,13 +373,22 @@ menu.innerHTML = toc.map(([t, p]) => `<button type="button" data-go="${p}">${t}<
 const setMenu = o => { menu.hidden = !o; tocB.setAttribute('aria-expanded', o) };
 tocB.onclick = () => setMenu(menu.hidden);
 
+let sx = null, sy = null, didSwipe = false;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]');
   if (b) { setMenu(false); go(pageToN(+b.dataset.go)); return }
   if (!e.target.closest('#menu,#toc')) setMenu(false);
-  if (single || e.target.closest('a,button') || isAnimating) return;
+  if (didSwipe) { didSwipe = false; return }
+  if (e.target.closest('a,button') || isAnimating) return;
   const f = e.target.closest('.face');
   if (!f) return;
+  if (single) {
+    const r = book.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    if (x < r.width * 0.25) go(n - 1);
+    else if (x > r.width * 0.75) go(n + 1);
+    return;
+  }
   +f.dataset.page % 2 === 0 ? go(n + 1) : go(n - 1);
 });
 
@@ -393,13 +402,16 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'End') go(single ? L - 1 : L);
 });
 
-let sx = null;
-book.addEventListener('pointerdown', e => { sx = e.clientX });
+book.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; didSwipe = false });
+book.addEventListener('pointercancel', () => { sx = null; sy = null });
 book.addEventListener('pointerup', e => {
-  if (sx === null || isAnimating) return;
-  const dx = e.clientX - sx;
-  sx = null;
-  if (Math.abs(dx) > 50) go(n + (dx < 0 ? 1 : -1))
+  if (sx === null || sy === null || isAnimating) { sx = null; sy = null; return }
+  const dx = e.clientX - sx, dy = e.clientY - sy;
+  sx = null; sy = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    didSwipe = true;
+    go(n + (dx < 0 ? 1 : -1));
+  }
 });
 
 let rt;
@@ -438,9 +450,28 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
       });
     }));
 
-    // Fix html2canvas letter-spacing bug on folio text
+    // html2canvas mis-positions glyphs when letter-spacing / text-transform are used
+    // (folio text came out as "L IGHTH UMANP ROFILE"). Bake the transform + spacing
+    // into one inline-block span per character so no letter-spacing is needed.
     faceEl.querySelectorAll('.folio').forEach(el => {
-      el.style.letterSpacing = '0.05em';
+      const cs = getComputedStyle(el);
+      const ls = parseFloat(cs.letterSpacing) || 0;
+      const upper = cs.textTransform === 'uppercase';
+      el.style.letterSpacing = '0';
+      el.style.textTransform = 'none';
+      Array.from(el.childNodes).forEach(node => {
+        if (node.nodeType !== 3 || !node.textContent.trim()) return;
+        const wrap = document.createElement('span');
+        wrap.style.cssText = 'display:inline-flex;white-space:pre;';
+        const text = upper ? node.textContent.toUpperCase() : node.textContent;
+        for (const ch of text.trim()) {
+          const c = document.createElement('span');
+          c.textContent = ch === ' ' ? '\u00a0' : ch;
+          c.style.cssText = `display:inline-block;margin-right:${ls}px;`;
+          wrap.appendChild(c);
+        }
+        node.replaceWith(wrap);
+      });
     });
 
     // Convert object-fit + object-position into exact pixel box so html2canvas renders 100% identically
