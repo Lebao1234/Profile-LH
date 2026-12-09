@@ -2297,3 +2297,44 @@ body {
 @media (max-width: 760px) {
     .value-page .val-list { grid-template-rows: none; }
 }
+
+/* ===== Mobile (single page, scrollable): natural flow, no A4 stretching =====
+   Must stay LAST. The A4-scale rules above stretch grids to the page height and use
+   larger type; on a ~360px page that made rows collapse onto each other. */
+@media (max-width: 760px) {
+    .cap-grid, .value-page .val-list {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        align-content: start;
+        flex: none;
+        min-height: auto;
+        margin-top: 0;
+    }
+    .capability-page, .value-page, .ach-page, .culture-page { padding-bottom: 14cqw; }
+    .ach-page .ms-list, .culture-page .culture-closing { margin: 3cqw 0; }
+    .ach-page .ach-photos, .culture-page .ach-photos { margin: 3cqw 0 0; }
+
+    .kpi-row .kpi-col b { font-size: clamp(16px, 3.6cqw, 26px); }
+    .kpi-row .kpi-col span { font-size: clamp(9.5px, 1.65cqw, 12px); }
+
+    .capability-page .cap-num { font-size: clamp(11px, 2cqw, 15px); }
+    .capability-page .cap-ic { width: max(20px, 4.2cqw); height: max(20px, 4.2cqw); }
+    .capability-page .cap-item { padding-top: calc(var(--divider-padding) + .5cqw); }
+    .capability-page .cap-item h3 { font-size: clamp(13px, 2.4cqw, 17px); margin-bottom: .45cqw; }
+    .capability-page .cap-item p { font-size: clamp(11.5px, 1.9cqw, 14px); line-height: 1.45; flex: none; }
+
+    .value-page .val-lead { font-size: clamp(11px, 1.85cqw, 14px); white-space: normal; margin-bottom: 3cqw !important; }
+    .value-page .val { height: auto; flex: none; }
+    .value-page .val h3 { font-size: clamp(17px, 2.9cqw, 22px); margin-bottom: .45cqw; }
+    .value-page .val p { font-size: clamp(12px, 2cqw, 15px); line-height: 1.48; }
+    .value-page .val .val-proof { font-size: clamp(11px, 1.7cqw, 13px); padding-top: 1cqw; }
+    .value-page .val .val-ic { width: max(40px, 8.5cqw); height: max(40px, 8.5cqw); }
+    .value-page .val-inner { grid-template-columns: max(40px, 8.5cqw) 1fr; gap: 2.4cqw; }
+
+    .ach-page .ms span { font-size: clamp(12px, 2.3cqw, 17px); }
+    .ach-page .ms p { font-size: clamp(11.5px, 2.15cqw, 15.5px); }
+    .culture-page .culture-lead { font-size: clamp(11.5px, 2.15cqw, 15.5px); }
+    .ach-page .ach-photos figcaption, .culture-page .ach-photos figcaption { font-size: clamp(10.5px, 1.9cqw, 13.5px); }
+    .culture-page .closing-slogan { font-size: clamp(24px, 5.6cqw, 40px) !important; }
+}
