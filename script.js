@@ -21,9 +21,17 @@ const IMG = {
   "thanhtuu1": "public/images/thanhtuu1.jpg",
   "thanhtuu2": "public/images/thanhtuu2.jpg",
   "vanhoa1": "public/images/vanhoa1.jpg",
-  "vanhoa2": "public/images/vanhoa2.jpg"
+  "vanhoa2": "public/images/vanhoa2.jpg",
+  "leadMinh": "public/images/lead-minh.jpg",
+  "leadTram": "public/images/lead-tram.jpg",
+  "leadThanh": "public/images/lead-thanh.jpg",
+  "thethao": "public/images/thethao.jpg",
+  "nttu": "public/images/thanhtuu-nttu.jpg",
+  "daotao": "public/images/thanhtuu-daotao.jpg",
+  "teambuilding": "public/images/teambuilding.jpg",
+  "ngayle": "public/images/ngayle.jpg"
 };
-const MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#f3cf63" stroke-width="2"/><path d="M10 16l4 4 8-8" fill="none" stroke="#f3cf63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#eeb22c" stroke-width="2"/><path d="M10 16l4 4 8-8" fill="none" stroke="#eeb22c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const svc = (n, t, d) => `<li><span class="num">${n}</span><div><h3>${t}</h3><p>${d}</p></div></li>`;
 const toc = [
   ['Giới thiệu công ty', 1],
@@ -32,35 +40,33 @@ const toc = [
   ['Quy trình vận hành', 5],
   ['Đội ngũ ban lãnh đạo', 7],
   ['Con người Light Human', 8],
-  ['Khách hàng tiêu biểu', 9],
-  ['Thành tựu & Hành trình', 11],
-  ['Văn hóa & Đối tác', 12]
+  ['Thành tựu & Hành trình', 9],
+  ['Văn hóa & Đối tác', 10],
+  ['Khách hàng tiêu biểu', 11],
+  ['Lời cảm ơn', 12]
 ];
 const OLD = [
   `<div class="pg imgpg"><img src="${IMG.coverFront}" alt="Light Human - Hồ sơ năng lực" style="width:100%;height:100%;object-fit:cover;display:block"></div>`,
   `<div class="pg imgpg"><img src="${IMG.coverBack}" alt="Light Human - Cảm ơn" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
 ];
-const I = (w, h) => `<svg viewBox="0 0 ${w} ${h}" fill="none" stroke="#f3cf63" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>`;
+const I = (w, h) => `<svg viewBox="0 0 ${w} ${h}" fill="none" stroke="#eeb22c" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>`;
 const ICON = { link: I('<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'), map: I('<circle cx="12" cy="12" r="10"/>'), mail: I('<path d="M4 4h16v12H4z"/><path d="M4 4l8 8 8-8"/>'), phone: I('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>') };
 const NV = '<svg viewBox="0 0 24 24" fill="#04153b" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>';
 const SH = '<svg viewBox="0 0 24 24" fill="none" stroke="#04153b" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>';
 const fig = (k, cap, alt) => `<figure class="ph"><img src="${IMG[k]}" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
 const INTRO_L = `<div class="pg imgpg" style="background:#faf6ed"><img src="${IMG.preview}" alt="Giới thiệu Light Human" style="width:200%;max-width:none;height:100%;object-fit:fill;display:block"></div>`;
 const INTRO_R = `<div class="pg imgpg" style="background:#faf6ed"><img src="${IMG.preview}" alt="Giới thiệu Light Human" style="width:200%;max-width:none;height:100%;object-fit:fill;margin-left:-100%;display:block"></div>`;
-const CL_L = `<div class="pg imgpg" style="background:#fcfbf7"><img src="${IMG.clients}" alt="Khách hàng tiêu biểu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;display:block"></div>`;
-const CL_R = `<div class="pg imgpg" style="background:#fcfbf7"><img src="${IMG.clients}" alt="Khách hàng tiêu biểu Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;margin-left:-100%;display:block"></div>`;
-const PH1 = `<div class="pg people-page"><p class="eyebrow">Con người Light Human</p><h2 class="people-title">Đội ngũ gắn kết</h2><div class="people-hero">${fig('connguoi2', 'Đội ngũ Light Human tại văn phòng.', 'Đội ngũ Light Human tại văn phòng')}</div><div class="ph two people-sub">${fig('connguoi1', 'Year-End Party 2025.', 'Year-End Party 2025')} ${fig('connguoi3', 'Đêm Gala gắn kết tập thể.', 'Gala Light Human')}</div></div>`;
-const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f3cf63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#eeb22c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const eb = t => `<p class="eyebrow">${t}</p>`;
 
 /* ============ Page 3: Năng lực & Quy mô ============ */
 const CAP_SVC = [
-  ['01', 'Tuyển dụng cấp cao', 'Mạng lưới 5.000+ hồ sơ Manager đến C-level chuẩn văn hóa doanh nghiệp.', '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>'],
+  ['01', 'Tuyển dụng cấp cao', 'Mạng lưới 5.000+ hồ sơ Manager đến C-level chuẩn văn hóa doanh nghiệp', '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>'],
   ['02', 'Tuyển dụng số lượng lớn', 'Đáp ứng 10 – 1.000+ nhân sự cho nhà máy, BPO và chuỗi bán lẻ.', '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],
   ['03', 'Nhân sự tạm thời', 'Cung ứng linh hoạt cho dự án ngắn hạn, mùa cao điểm, tối ưu chi phí.', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
-  ['04', 'Đào tạo tuyển dụng', 'Nâng cao năng lực phỏng vấn, tìm kiếm &amp; đánh giá cho HR nội bộ.', '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/><path d="M12 22V12"/>'],
-  ['05', 'Thương hiệu tuyển dụng', 'Tư vấn xây dựng hình ảnh nhà tuyển dụng thu hút nhân tài bền vững.', '<path d="M12 2l2.4 5.2 5.6.8-4 3.9.9 5.6L12 14.8 7.1 17.5l.9-5.6-4-3.9 5.6-.8z"/>'],
-  ['06', 'Hướng nghiệp 1:1', 'Định hướng phát triển sự nghiệp và kết nối cơ hội nghề nghiệp phù hợp.', '<circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><path d="M10 9h5v5"/>']
+  ['04', 'Đào tạo tuyển dụng', 'Nâng cao năng lực phỏng vấn, tìm kiếm &amp; đánh giá cho HR nội bộ', '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/><path d="M12 22V12"/>'],
+  ['05', 'Thương hiệu tuyển dụng', 'Tư vấn xây dựng hình ảnh nhà tuyển dụng thu hút nhân tài bền vững', '<path d="M12 2l2.4 5.2 5.6.8-4 3.9.9 5.6L12 14.8 7.1 17.5l.9-5.6-4-3.9 5.6-.8z"/>'],
+  ['06', 'Hướng nghiệp 1:1', 'Định hướng phát triển sự nghiệp và kết nối cơ hội nghề nghiệp phù hợp', '<circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><path d="M10 9h5v5"/>']
 ];
 const KPI_ITEMS = [
   ['6+', 'Năm kinh nghiệm'],
@@ -69,7 +75,8 @@ const KPI_ITEMS = [
   ['98%', 'Khách hài lòng']
 ];
 
-const P_CAP = `<div class="pg cream capability-page">
+/* Previous 2-column grid version (kept for easy revert: swap into PAGES) */
+const P_CAP_GRID = `<div class="pg cream capability-page">
   ${eb('Năng lực &amp; Quy mô')}
   <h2 class="cap-title">Sáu giải pháp <em>tuyển đúng người</em></h2>
   <div class="kpi-row" role="list" aria-label="Chỉ số hiệu suất">
@@ -77,6 +84,35 @@ const P_CAP = `<div class="pg cream capability-page">
   </div>
   <div class="cap-grid" role="list" aria-label="Giải pháp tuyển dụng">
     ${CAP_SVC.map(([num, t, d, svg]) => `<article class="cap-item" role="listitem"><div class="cap-head"><span class="cap-num">${num}</span><span class="cap-ic">${ic(svg)}</span></div><h3>${t}</h3><p>${d}</p></article>`).join('')}
+  </div>
+</div>`;
+
+/* Page 3 (Canva layout): KPI column left, six solutions on a straight gold rail with navy nodes. */
+const cvPh = (k, cap, alt, cls) => `<figure class="cv-abs cv-ph ${cls}"><div class="cv-img"><img src="${IMG[k]}" alt="${alt}"></div><figcaption>${cap}</figcaption></figure>`;
+const CAP_IC = [
+  '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
+  '<circle cx="9" cy="8" r="3.2" fill="#eeb22c" stroke="none"/><circle cx="16.5" cy="9" r="2.6" fill="#eeb22c" stroke="none"/><path d="M3.5 18c0-3 2.5-5 5.5-5s5.5 2 5.5 5z" fill="#eeb22c" stroke="none"/><path d="M14.5 13.4c.6-.2 1.3-.4 2-.4 2.5 0 4.5 1.7 4.5 4.5h-5.6" fill="#eeb22c" stroke="none"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/>',
+  '<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z" fill="#eeb22c"/>',
+  '<path d="M3 17l6-6 4 4 7-7"/><path d="M15 8h5v5"/>'
+];
+const PH1 = `<div class="pg cream cv cv-team">
+  ${eb('Con người Light Human')}
+  <h2 class="cv-h">Đội ngũ gắn kết</h2>
+  ${cvPh('connguoi2', 'Đội ngũ Light Human tại văn phòng.', 'Đội ngũ Light Human tại văn phòng', 'team-hero')}
+  ${cvPh('connguoi1', 'Year-End Party', 'Year-End Party Light Human', 'team-l')}
+  ${cvPh('thethao', 'Hoạt động thể thao', 'Hoạt động thể thao Light Human', 'team-r')}
+</div>`;
+const P_CAP = `<div class="pg cream cv cv-cap">
+  ${eb('Năng lực &amp; Quy mô')}
+  <h2 class="cv-h">Sáu giải pháp<br><em>tuyển đúng người</em></h2>
+  <p class="cv-sub">Sáu cách Light Human đồng hành cùng doanh nghiệp trong bài toán nhân sự.</p>
+  <div class="cv-abs cap-stats" role="list" aria-label="Chỉ số hiệu suất">
+    ${KPI_ITEMS.map(([num, label]) => `<div class="cap-stat" role="listitem"><b>${num}</b><i></i><span>${label}</span></div>`).join('')}
+  </div>
+  <div class="cv-abs cap-steps" role="list" aria-label="Giải pháp tuyển dụng"><span class="cap-rail" aria-hidden="true"></span>
+    ${CAP_SVC.map(([num, t, d], i) => `<article class="cap-step" role="listitem"><span class="cap-node">${ic(CAP_IC[i])}</span><div><span class="cap-n">${num}</span><h3>${t}</h3><p>${d}</p></div></article>`).join('')}
   </div>
 </div>`;
 
@@ -88,12 +124,22 @@ const VAL = [
   ['Bền vững', 'Kiến tạo hợp tác dài lâu, nhân sự gắn bó phát triển.', 'Đồng hành 90 ngày onboarding &amp; cố vấn sau đào tạo', '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>']
 ];
 
-const P_WHY = `<div class="pg dark value-page">
+/* Previous 2x2 grid version (kept for easy revert: swap into PAGES) */
+const P_WHY_GRID = `<div class="pg dark value-page">
   ${eb('Tại sao chọn Light Human')}
   <h2 class="val-title">Bốn giá trị <em>tạo khác biệt</em></h2>
   <p class="val-lead">"Personnel Love &mdash; Tận tâm với từng doanh nghiệp và từng ứng viên."</p>
   <div class="val-list" role="list" aria-label="Giá trị cốt lõi">
     ${VAL.map(([t, d, proof, svg]) => `<div class="val" role="listitem"><div class="val-inner"><div class="val-ic">${ic(svg)}</div><div><h3>${t}</h3><p>${d}<span class="val-proof">${proof}</span></p></div></div></div>`).join('')}
+  </div>
+</div>`;
+/* Page 4 (Canva layout): header, then four numbered rows (number | icon | text | commitment). */
+const P_WHY = `<div class="pg dark cv cv-wave cv-why">
+  ${eb('Tại sao chọn Light Human')}
+  <h2 class="cv-h">Bốn giá trị<br><em>tạo khác biệt</em></h2>
+  <p class="cv-quote">&ldquo; Personnel Love - Tận tâm với từng doanh nghiệp và từng ứng viên&rdquo;</p>
+  <div class="cv-abs why-rows" role="list" aria-label="Giá trị cốt lõi">
+    ${VAL.map(([t, d, proof, svg], i) => `<div class="why-row" role="listitem"><span class="why-n">0${i + 1}</span><span class="why-ic">${ic(svg)}</span><div class="why-txt"><h3>${t}</h3><p>${d}</p></div><span class="why-proof">${proof}</span></div>`).join('')}
   </div>
 </div>`;
 const PROC_L = `<div class="pg imgpg dark" style="background:#011c4c;padding:2.8cqw 0 2.8cqw 2.8cqw"><img src="${IMG.process}" alt="Quy trình vận hành 6 bước Light Human" style="width:200%;max-width:none;height:100%;object-fit:contain;object-position:center;display:block"></div>`;
@@ -103,8 +149,15 @@ const LEAD = [
   ['HT', 'NGUYỄN NGỌC HƯƠNG TRÂM', 'Đồng sáng lập &amp; Tổng giám đốc', 'Thạc sĩ Quản trị Kinh doanh, chuyên gia quản trị nhân sự &amp; tuyển dụng. Đồng sáng lập Hunter Media, nguyên GĐ Nhân sự Khả Kim, Giảng viên Doanh nhân ĐH Nguyễn Tất Thành.', 'leader1'],
   ['NT', 'NGUYỄN HỮU THANH', 'Đồng sáng lập', 'Doanh nhân giàu kinh nghiệm truyền thông &amp; marketing. Đồng sáng lập Hunter Media, Nhà sáng lập Canawan (Singapore) &amp; Khả Kim, Giám đốc Điều hành SID Corp, cố vấn chiến lược tại Light Human.', 'leader2']
 ];
-const P_LEAD = `<div class="pg lead-page">${eb('Đội ngũ ban lãnh đạo')}<h2>Người <em>dẫn dắt</em></h2><div class="lead-list">${LEAD.map(([i, n, r, b, k]) => `<div class="lead"><div class="avatar" data-slot="${k}"><img src="${IMG[k]}" alt="${n}"></div><div><h3>${n}</h3><p class="role">${r}</p><p>${b}</p></div></div>`).join('')}</div></div>`;
-/* ============ Page 11: Thành tựu & Hành trình ============ */
+const LEAD_IMG = ['leadMinh', 'leadTram', 'leadThanh'];
+const P_LEAD = `<div class="pg cream cv cv-lead"><span class="cv-abs lead-arc" aria-hidden="true"></span>
+  ${eb('Đội ngũ ban lãnh đạo')}
+  <h2 class="cv-h">Người <em>dẫn dắt</em></h2>
+  <div class="cv-abs lead-rows" role="list">
+    ${LEAD.map(([i, n, r, b], j) => `<div class="lead-row" role="listitem"><div class="lead-photo"><img src="${IMG[LEAD_IMG[j]]}" alt="${n}"></div><div><h3>${n}</h3><p class="lead-role">${r}</p><p>${b}</p></div></div>`).join('')}
+  </div>
+</div>`;
+/* ============ Page 9: Thành tựu & Hành trình ============ */
 const ACH_KPI = [
   ['6+', 'Năm hoạt động'],
   ['800+', 'Doanh nghiệp'],
@@ -118,40 +171,60 @@ const MILESTONES = [
   ['2024–2026', 'Gia hạn GPHĐ 33093/2024/67/SLĐTBXH-VLATLĐ, 800+ đối tác.']
 ];
 
-const P_ACH1 = `<div class="pg dark ach-page">
+const P_ACH1 = `<div class="pg dark cv cv-wave cv-ach">
   ${eb('Thành tựu &amp; Hành trình')}
-  <h2 class="ach-title">Sáu năm <em>kiến tạo giá trị</em></h2>
-  <div class="kpi-row dark-kpi" role="list" aria-label="Chỉ số thành tựu">
-    ${ACH_KPI.map(([num, label]) => `<div class="kpi-col" role="listitem"><b>${num}</b><span>${label}</span></div>`).join('')}
+  <h2 class="cv-h">Sáu năm <em>kiến tạo giá trị</em></h2>
+  <div class="cv-abs ach-kpis" role="list" aria-label="Chỉ số thành tựu">
+    ${ACH_KPI.map(([num, label]) => `<div role="listitem"><b>${num}</b><span>${label}</span></div>`).join('')}
   </div>
-  <div class="ms-list" role="list" aria-label="Mốc phát triển">
-    ${MILESTONES.map(([year, desc]) => `<div class="ms" role="listitem"><span>${year}</span><p>${desc}</p></div>`).join('')}
+  <div class="cv-abs ach-tl" role="list" aria-label="Mốc phát triển"><span class="ach-rail" aria-hidden="true"></span>
+    ${MILESTONES.map(([year, desc]) => `<div class="ach-ms" role="listitem"><b>${year}</b><p>${desc}</p></div>`).join('')}
   </div>
-  <div class="ph two ach-photos" role="list" aria-label="Ảnh hoạt động">
-    <figure class="ph" role="listitem"><img src="${IMG.thanhtuu2}" alt="Giảng viên Doanh nhân ĐH Nguyễn Tất Thành"><figcaption>Giảng viên Doanh nhân ĐH NTTU</figcaption></figure>
-    <figure class="ph" role="listitem"><img src="${IMG.thanhtuu1}" alt="Đào tạo chuyên môn nội bộ"><figcaption>Đào tạo &amp; chia sẻ chuyên môn</figcaption></figure>
-  </div>
+  ${cvPh('nttu', 'Giảng viên Doanh nhân ĐH NTTU', 'Giảng viên Doanh nhân ĐH Nguyễn Tất Thành', 'ach-l')}
+  ${cvPh('daotao', 'Đào tạo &amp; chia sẻ chuyên môn', 'Đào tạo và chia sẻ chuyên môn', 'ach-r')}
 </div>`;
 
-/* ============ Page 12: Văn hóa & Đối tác ============ */
-const CULTURE_KPI = [['Tận tâm'], ['Chuyên nghiệp'], ['Đổi mới'], ['Bền vững']];
-const P_ACH2 = `<div class="pg cream culture-page">
+/* ============ Page 10: Văn hóa & Đối tác ============ */
+const CULTURE_VALS = ['Tận tâm', 'Chuyên nghiệp', 'Đổi mới', 'Bền vững'];
+const P_ACH2 = `<div class="pg cream cv cv-cul">
   ${eb('Văn hóa &amp; Đối tác')}
-  <h2 class="culture-title">Gắn kết để <em>bứt phá</em></h2>
-  <div class="kpi-row culture-kpi" role="list" aria-label="Giá trị cốt lõi">
-    ${CULTURE_KPI.map(([num, label]) => `<div class="kpi-col" role="listitem"><b>${num}</b>${label ? `<span>${label}</span>` : ''}</div>`).join('')}
-  </div>
-  <p class="culture-lead">Tại Light Human, mỗi thành viên được lắng nghe, được trao quyền và cùng nhau lớn lên. Một tập thể gắn kết là nền tảng để chúng tôi đồng hành bền vững cùng doanh nghiệp và ứng viên.</p>
-  <div class="ph two ach-photos" role="list" aria-label="Ảnh văn hóa">
-    <figure class="ph" role="listitem"><img src="${IMG.vanhoa1}" alt="Team Building 2025"><figcaption>Team Building 2025 &mdash; Nhiệt huyết</figcaption></figure>
-    <figure class="ph" role="listitem"><img src="${IMG.vanhoa2}" alt="Tập thể Light Human"><figcaption>Tập thể Light Human &mdash; Vision</figcaption></figure>
-  </div>
-  <div class="culture-closing">
-    <span class="closing-rule" aria-hidden="true"></span>
-    <p class="closing-slogan">Thắp sáng con người, <em>kiến tạo thành công</em></p>
-  </div>
+  <h2 class="cv-h">Gắn kết để <em>bứt phá</em></h2>
+  <ul class="cv-abs cul-vals" aria-label="Giá trị cốt lõi">${CULTURE_VALS.map(v => `<li>${v}</li>`).join('')}</ul>
+  <p class="cv-abs cul-text">Tại Light Human, mỗi thành viên được lắng nghe, được trao quyền và cùng nhau lớn lên. Một tập thể gắn kết là nền tảng để chúng tôi đồng hành bền vững cùng doanh nghiệp và ứng viên.</p>
+  ${cvPh('teambuilding', 'Team Building 2025 &mdash; Nhiệt huyết', 'Team Building 2025', 'cul-l')}
+  ${cvPh('ngayle', 'Các ngày lễ trong năm', 'Các ngày lễ trong năm tại Light Human', 'cul-r')}
+  <p class="cv-abs cul-slogan">Thắp sáng con người,<br><em>kiến tạo thành công</em></p>
 </div>`;
-const PAGES = [OLD[0], INTRO_L, INTRO_R, P_CAP, P_WHY, PROC_L, PROC_R, P_LEAD, PH1, CL_L, CL_R, P_ACH1, P_ACH2, OLD[1]];
+/* ============ Pages 11–12: Khách hàng (left) + Lời cảm ơn (right) ============ */
+const CLIENT_GROUPS = [
+  ['Doanh nghiệp trong nước', [['mb', 'MB Bank'], ['tpbank', 'TPBank'], ['ocb', 'OCB'], ['fecredit', 'FE Credit'], ['matbao', 'Mắt Bão BPO'], ['goldengate', 'Golden Gate'], ['khakim', 'Kha Kim Beauty'], ['onschool', 'Onschool']]],
+  ['Tập đoàn quốc tế &amp; FDI', [['pg', 'P&amp;G'], ['lazada', 'Lazada'], ['transcosmos', 'transcosmos Vietnam'], ['concentrix', 'Concentrix'], ['gsshop', 'GS Shop'], ['saltlux', 'Saltlux Technology'], ['zenyum', 'Zenyum'], ['canawan', 'Canawan']]]
+];
+const P_CLIENTS = `<div class="pg clients-page">
+  <span class="cl-arc" aria-hidden="true"></span>
+  ${eb('Khách hàng &amp; Đối tác')}
+  <h2 class="cl-title">Khách hàng <em>tiêu biểu</em></h2>
+  <div class="cl-band">
+    ${CLIENT_GROUPS.map(([g, list]) => `<div class="cl-group"><p class="cl-label">${g}</p><ul class="cl-grid">${list.map(([k, n]) => `<li class="cl-logo"><img src="public/images/clients/${k}.png" alt="${n}"></li>`).join('')}</ul></div>`).join('')}
+  </div>
+  <p class="cl-note">Cùng hơn <b>800+</b> doanh nghiệp tin tưởng đồng hành</p>
+</div>`;
+const P_THANKS = `<div class="pg thanks-page">
+  ${eb('Lời cảm ơn')}
+  <h2 class="th-title">Trân trọng <em>cảm ơn</em></h2>
+  <span class="th-rule" aria-hidden="true"></span>
+  <div class="th-band">
+    <div class="th-card">
+      <p>Light Human xin gửi lời tri ân sâu sắc đến Quý khách hàng, Quý đối tác và các ứng viên đã luôn tin tưởng, đồng hành cùng chúng tôi trong suốt chặng đường hơn sáu năm qua.</p>
+      <p>Chính sự tin tưởng ấy là động lực để <b>Light Human</b> không ngừng hoàn thiện, kết nối hơn 800 doanh nghiệp với những nhân sự phù hợp, tận tâm và gắn bó lâu dài.</p>
+      <p>Với chúng tôi, tài sản lớn nhất là niềm tin của Quý khách hàng. Light Human cam kết tiếp tục đồng hành bằng sự tận tâm, chuyên nghiệp và tinh thần <b>Personnel Love</b> trong từng dự án.</p>
+      <p>Kính chúc Quý khách hàng, Quý đối tác sức khỏe, thành công và thịnh vượng.</p>
+      <p class="th-regards">Trân trọng!</p>
+    </div>
+  </div>
+  <div class="th-sign"><span class="th-thanks">Thank you!</span><span class="th-by">Ban lãnh đạo Light Human</span></div>
+</div>`;
+const PAGES = [OLD[0], INTRO_L, INTRO_R, P_CAP, P_WHY, PROC_L, PROC_R, P_LEAD, PH1, P_ACH1, P_ACH2, P_CLIENTS, P_THANKS, OLD[1]];
 
 const book = document.getElementById('book'), shift = document.getElementById('shift'), stage = document.body;
 const prevB = document.getElementById('prev'), nextB = document.getElementById('next'), stat = document.getElementById('status');
@@ -167,7 +240,7 @@ let currentFlipLeaf = null;
 // rendered as "L IGHTH UMANP ROFILE" in the browser and in html2canvas.
 const spaced = t => `<span class="sp" role="text" aria-label="${t}">${[...t].map(c => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</span>`;
 const folio = i => {
-  if (i === 0 || i === 9 || i === 10 || i === PAGES.length - 1) return '';
+  if (i === 0 || i === PAGES.length - 1) return '';
   const od = /class="pg[^"]*\bdark\b/.test(PAGES[i]) ? ' od' : '', n = String(i).padStart(2, '0');
   return i % 2 ? `<span class="folio fl${od}"><b>${n}</b><i></i>${spaced('LIGHT HUMAN PROFILE')}</span>` : `<span class="folio fr${od}">${spaced('PERSONNEL LOVE')}<i></i><b>${n}</b></span>`
 };
@@ -372,9 +445,15 @@ prevB.onclick = () => go(n - 1);
 nextB.onclick = () => go(n + 1);
 
 const tocB = document.getElementById('toc'), menu = document.getElementById('menu');
-menu.innerHTML = toc.map(([t, p]) => `<button type="button" data-go="${p}">${t}<i>${String(p).padStart(2, '0')}</i></button>`).join('');
-const setMenu = o => { menu.hidden = !o; tocB.setAttribute('aria-expanded', o) };
-tocB.onclick = () => setMenu(menu.hidden);
+const setMenu = o => {
+  if (!menu || !tocB) return;
+  menu.hidden = !o;
+  tocB.setAttribute('aria-expanded', o);
+};
+if (tocB && menu) {
+  menu.innerHTML = toc.map(([t, p]) => `<button type="button" data-go="${p}">${t}<i>${String(p).padStart(2, '0')}</i></button>`).join('');
+  tocB.onclick = () => setMenu(menu.hidden);
+}
 
 let sx = null, sy = null, didSwipe = false;
 document.addEventListener('click', e => {
@@ -397,7 +476,7 @@ document.addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (e.target.closest('input,textarea')) return;
-  if (e.key === 'Escape' && !menu.hidden) { setMenu(false); tocB.focus(); return }
+  if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); tocB?.focus(); return }
   if (isAnimating) return;
   if (e.key === 'ArrowRight') go(n + 1);
   else if (e.key === 'ArrowLeft') go(n - 1);
@@ -452,6 +531,10 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
         img.onerror = res;
       });
     }));
+
+    // html2canvas paints blurred box-shadows as solid fills (grey letter card on p.12),
+    // so drop them from the export clone; the gold logo rings use a border instead.
+    faceEl.querySelectorAll('.th-card, .cl-logo').forEach(el => { el.style.boxShadow = 'none'; });
 
     // html2canvas mis-draws text that has letter-spacing (garbled folio such as
     // "L IGHTH UMANP ROFILE", dropped spaces such as "Tậntâm"). Bake spacing and
@@ -623,5 +706,5 @@ async function exportToPPTX() {
   }
 }
 
-document.getElementById('exportPdf').addEventListener('click', exportToPDF);
-document.getElementById('exportPptx').addEventListener('click', exportToPPTX);
+document.getElementById('exportPdf')?.addEventListener('click', exportToPDF);
+document.getElementById('exportPptx')?.addEventListener('click', exportToPPTX);
