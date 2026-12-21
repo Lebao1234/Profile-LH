@@ -197,15 +197,15 @@ const P_ACH2 = `<div class="pg cream cv cv-cul">
 </div>`;
 /* ============ Pages 11–12: Khách hàng (left) + Lời cảm ơn (right) ============ */
 const CLIENT_GROUPS = [
-  ['Doanh nghiệp trong nước', [['mb', 'MB Bank'], ['tpbank', 'TPBank'], ['ocb', 'OCB'], ['fecredit', 'FE Credit'], ['matbao', 'Mắt Bão BPO'], ['goldengate', 'Golden Gate'], ['khakim', 'Kha Kim Beauty'], ['onschool', 'Onschool']]],
-  ['Tập đoàn quốc tế &amp; FDI', [['pg', 'P&amp;G'], ['lazada', 'Lazada'], ['transcosmos', 'transcosmos Vietnam'], ['concentrix', 'Concentrix'], ['gsshop', 'GS Shop'], ['saltlux', 'Saltlux Technology'], ['zenyum', 'Zenyum'], ['canawan', 'Canawan']]]
+  ['Doanh nghiệp trong nước', [['mb', 'MB Bank'], ['tpbank', 'TPBank'], ['goldengate', 'Golden Gate'], ['fecredit', 'FE Credit'], ['matbao', 'Mắt Bão BPO'], ['olli', 'Olli', '#cc1b06'], ['onschool', 'Onschool'], ['thanhcong', 'Thành Công']]],
+  ['Tập đoàn quốc tế &amp; FDI', [['concentrix', 'Concentrix'], ['transcosmos', 'transcosmos Vietnam'], ['saltlux', 'Saltlux Technology'], ['lazada', 'Lazada'], ['juliesandlau', 'Julie Sandlau Vietnam'], ['shopee', 'Shopee', '#ee4d2d'], ['zenyum', 'Zenyum'], ['partner8', 'Đối tác']]]
 ];
 const P_CLIENTS = `<div class="pg clients-page">
   <span class="cl-arc" aria-hidden="true"></span>
   ${eb('Khách hàng &amp; Đối tác')}
   <h2 class="cl-title">Khách hàng <em>tiêu biểu</em></h2>
   <div class="cl-band">
-    ${CLIENT_GROUPS.map(([g, list]) => `<div class="cl-group"><p class="cl-label">${g}</p><ul class="cl-grid">${list.map(([k, n]) => `<li class="cl-logo"><img src="public/images/clients/${k}.png" alt="${n}"></li>`).join('')}</ul></div>`).join('')}
+    ${CLIENT_GROUPS.map(([g, list]) => `<div class="cl-group"><p class="cl-label">${g}</p><ul class="cl-grid">${list.map(([k, n, bg]) => `<li class="cl-logo"${bg ? ` style="background:${bg}"` : ''}><img src="public/images/clients/${k}.png" alt="${n}"></li>`).join('')}</ul></div>`).join('')}
   </div>
   <p class="cl-note">Cùng hơn <b>800+</b> doanh nghiệp tin tưởng đồng hành</p>
 </div>`;
@@ -215,11 +215,11 @@ const P_THANKS = `<div class="pg thanks-page">
   <span class="th-rule" aria-hidden="true"></span>
   <div class="th-band">
     <div class="th-card">
-      <p>Light Human xin gửi lời tri ân sâu sắc đến Quý khách hàng, Quý đối tác và các ứng viên đã luôn tin tưởng, đồng hành cùng chúng tôi trong suốt chặng đường hơn sáu năm qua.</p>
-      <p>Chính sự tin tưởng ấy là động lực để <b>Light Human</b> không ngừng hoàn thiện, kết nối hơn 800 doanh nghiệp với những nhân sự phù hợp, tận tâm và gắn bó lâu dài.</p>
-      <p>Với chúng tôi, tài sản lớn nhất là niềm tin của Quý khách hàng. Light Human cam kết tiếp tục đồng hành bằng sự tận tâm, chuyên nghiệp và tinh thần <b>Personnel Love</b> trong từng dự án.</p>
-      <p>Kính chúc Quý khách hàng, Quý đối tác sức khỏe, thành công và thịnh vượng.</p>
-      <p class="th-regards">Trân trọng!</p>
+      <p>Công ty <b>Light Human</b> xin gửi lời cảm ơn chân thành đến Quý Khách hàng và Quý Đối tác đã tin tưởng, lựa chọn và đồng hành cùng chúng tôi trong suốt thời gian qua.</p>
+      <p>Sự tin tưởng và ủng hộ của Quý vị chính là nguồn động lực to lớn để <b>Light Human</b> không ngừng nỗ lực, đổi mới và nâng cao chất lượng dịch vụ, mang đến những giải pháp nhân sự hiệu quả, chuyên nghiệp và phù hợp với nhu cầu của từng doanh nghiệp.</p>
+      <p>Chúng tôi luôn trân trọng mỗi cơ hội hợp tác, mỗi mối quan hệ được xây dựng và những giá trị tốt đẹp mà hai bên cùng tạo nên. <b>Light Human</b> tin rằng, sự đồng hành và hợp tác bền vững chính là nền tảng cho những thành công lâu dài trong tương lai.</p>
+      <p>Kính chúc Quý Khách hàng và Quý Đối tác luôn dồi dào sức khỏe, thành công và thịnh vượng. Hy vọng <b>Light Human</b> sẽ tiếp tục được đồng hành, hợp tác và phát triển cùng Quý vị trên những chặng đường sắp tới.</p>
+      <p class="th-regards">Trân trọng</p>
     </div>
   </div>
   <div class="th-sign"><span class="th-thanks">Thank you!</span><span class="th-by">Ban lãnh đạo Light Human</span></div>
@@ -572,8 +572,11 @@ async function renderPageToCanvas(pageIdx, scale = 2) {
 
       const parent = img.parentElement;
       const isImgPg = parent.classList.contains('imgpg');
-      const iw = isImgPg ? parent.clientWidth : img.clientWidth;
-      const ih = isImgPg ? parent.clientHeight : img.clientHeight;
+      // Use the parent's content box (minus padding), as CSS width:200% does, so the two
+      // halves of a padded spread (PROC_L/PROC_R) line up exactly at the spine.
+      const pcs = getComputedStyle(parent);
+      const iw = isImgPg ? parent.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight) : img.clientWidth;
+      const ih = isImgPg ? parent.clientHeight - parseFloat(pcs.paddingTop) - parseFloat(pcs.paddingBottom) : img.clientHeight;
       if (!iw || !ih) return;
 
       const isRightHalf = parseFloat(cs.marginLeft) < -10;
@@ -645,8 +648,28 @@ async function exportToPDF() {
     const a4W = 210, a4H = 297;
     const totalPages = PAGES.length;
 
+    // Pages whose left half starts a full-bleed spread that should stay joined in the PDF
+    // (5–6: process diagram). They are rendered separately, stitched side by side and
+    // placed on one landscape page twice the width of A4.
+    const joinedSpreads = new Set([PAGES.indexOf(PROC_L)].filter(i => i >= 0 && i + 1 < totalPages));
+
     for (let pageIdx = 0; pageIdx < totalPages; pageIdx++) {
       exportBtn.textContent = `PDF ${pageIdx + 1}/${totalPages}...`;
+      if (joinedSpreads.has(pageIdx)) {
+        const left = await renderPageToCanvas(pageIdx, 2);
+        exportBtn.textContent = `PDF ${pageIdx + 2}/${totalPages}...`;
+        const right = await renderPageToCanvas(pageIdx + 1, 2);
+        const spread = document.createElement('canvas');
+        spread.width = left.width + right.width;
+        spread.height = Math.max(left.height, right.height);
+        const ctx = spread.getContext('2d');
+        ctx.drawImage(left, 0, 0);
+        ctx.drawImage(right, left.width, 0);
+        if (pageIdx > 0) pdf.addPage([a4W * 2, a4H], 'landscape');
+        pdf.addImage(spread.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, a4W * 2, a4H);
+        pageIdx++; // right half already placed
+        continue;
+      }
       const canvas = await renderPageToCanvas(pageIdx, 2);
       const imgData = canvas.toDataURL('image/jpeg', 0.95);
       if (pageIdx > 0) pdf.addPage('a4', 'portrait');
